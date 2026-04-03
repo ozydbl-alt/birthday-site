@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Kriti ??</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body {font-family:'Poppins',sans-serif;overflow:hidden;color:#fff;background:#000}
+
+    .slideshow{position:fixed;inset:0;z-index:-2}
+    .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:fade 12s infinite}
+    .slide:nth-child(1){animation-delay:0s}
+    .slide:nth-child(2){animation-delay:3s}
+    .slide:nth-child(3){animation-delay:6s}
+    .slide:nth-child(4){animation-delay:9s}
+
+    @keyframes fade{0%,100%{opacity:0}10%,40%{opacity:1}50%,90%{opacity:0}}
+
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:-1}
+
+    .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+
+    h1{font-size:clamp(2rem,6vw,3.5rem);animation:pop 1.2s infinite alternate}
+
+    .msg{
+      margin-top:20px;
+      font-size:1.2rem;
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+      font-weight:600;
+      line-height:1.6;
+      max-width:90%;
+    }
+
+    .btn{margin-top:20px;padding:12px 22px;border-radius:14px;border:none;font-weight:600;cursor:pointer;background:#ff4081;color:#fff}
+
+    @keyframes pop{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+    canvas{position:absolute;inset:0;pointer-events:none}
+
+  </style>
+</head>
+<body>
+
+  <!-- Photo Background -->
+  <div class="slideshow">
+    <div class="slide" style="background-image:url('image1.jpg')"></div>
+    <div class="slide" style="background-image:url('image2.jpg')"></div>
+    <div class="slide" style="background-image:url('image3.jpg')"></div>
+    <div class="slide" style="background-image:url('image4.jpg')"></div>
+  </div>
+    <div class="slide" style="background-image:url('image2.jpg')"></div>
+  </div>
+
+  <div class="overlay"></div>
+
+  <div class="center">
+    <h1>?? Happy Birthday Kriti ??</h1>
+    <div class="msg" id="msg">Click below ??</div>
+    <button class="btn" onclick="startSurprise()">Tap for Surprise ??</button>
+  </div>
+
+  <audio id="music" src="song.mp3"></audio>
+  <canvas id="fx"></canvas>
+
+  <script>
+    function startSurprise(){
+      document.getElementById('msg').innerHTML = `<b><i>HEY KRITI!! <br><br>
+      It doesn't matter whether we both talk or not, but you are that chapter of my memories which I cannot forget. ??<br><br>
+      Thanks to you who made me a part of your memories. <br><br>
+      I pray that you always keep smiling like this ?? all the best and lots of smiles. <br><br>
+      Wishing you a HAPPY BIRTHDAY ??</i></b>`;
+
+      document.getElementById('music').play();
+      speak();
+      fireworks();
+    }
+
+    function speak(){
+      const msg = new SpeechSynthesisUtterance("Happy Birthday Kriti");
+      speechSynthesis.speak(msg);
+    }
+
+    // Fireworks
+    const c = document.getElementById('fx');
+    const ctx = c.getContext('2d');
+    function resize(){c.width=innerWidth;c.height=innerHeight}
+    resize();window.onresize=resize;
+
+    let particles=[];
+    function fireworks(){
+      for(let i=0;i<150;i++){
+        particles.push({x:c.width/2,y:c.height/2,vx:(Math.random()-0.5)*7,vy:(Math.random()-0.5)*7,life:80})
+      }
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,c.width,c.height);
+      particles.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.life--;
+        ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);
+        ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+        ctx.fill();
+      });
+      particles=particles.filter(p=>p.life>0);
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+</body>
+</html>
